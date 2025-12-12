@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nditrade Academy - Edukasi Trading Praktis oleh Suhandi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F2C4F;
+            --secondary: #D4AF37;
+            --accent: #2A9D8F;
+            --light: #F8F9FA;
+            --dark: #1A1A1A;
+            --gray: #6C757D;
+            --success: #28A745;
+            --danger: #DC3545;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), #1a3d6c);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: linear-gradient(135deg, #1a3d6c, var(--primary));
+        }
+        
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: linear-gradient(135deg, #128C7E, #25D366);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* FLOATING WHATSAPP BUTTON */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            opacity: 0.05;
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .hero-text h1 span {
+            color: var(--secondary);
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+        
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        /* SECTIONS */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: var(--gray);
+        }
+        
+        /* FOUNDER SECTION */
+        .founder-section {
+            background-color: var(--light);
+        }
+        
+        .founder-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .founder-image {
+            position: relative;
+        }
+        
+        .founder-img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .founder-badge {
+            position: absolute;
+            bottom: 20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--secondary), #e0b82a);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+        
+        .founder-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .founder-title {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .founder-quote {
+            font-style: italic;
+            color: var(--gray);
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .founder-achievements {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 44, 79, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        /* ABOUT SECTION */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .about-features {
+            margin-top: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon {
+            background-color: rgba(15, 44, 79, 0.1);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        /* COURSES SECTION */
+        .courses {
+            background-color: var(--light);
+        }
+        
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .course-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), #1a3d6c);
+            color: white;
+            text-align: center;
+        }
+        
+        .course-header h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .course-body {
+            padding: 1.5rem;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .course-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .course-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .course-features i {
+            color: var(--accent);
+        }
+        
+        /* SERVICES SECTION */
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--secondary);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        /* TESTIMONIALS */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-item {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), #1a3d6c);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button.light {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #0c1f38;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .founder-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .founder-badge {
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 140px 0 60px;
+            }
+            
+            .founder-achievements {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-whatsapp {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+        
+        /* UTILITY CLASSES */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        
+        /* WHATSAPP CHAT STYLE */
+        .whatsapp-chat {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            padding: 15px;
+            width: 300px;
+            z-index: 998;
+            display: none;
+        }
+        
+        .whatsapp-chat.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .chat-option {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chat-option:hover {
+            background: #e9e9e9;
+        }
+        
+        .chat-option i {
+            margin-right: 8px;
+            color: #25D366;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">NT</div>
+                    <div class="logo-text">NDI<span>TRADE</span></div>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#founder">Founder</a></li>
+                    <li><a href="#courses">Kelas</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                
+                <a href="https://wa.me/60137864419?text=Halo%20Nditrade%20Academy,%20saya%20ingin%20konsultasi%20tentang%20kelas%20trading" class="whatsapp-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/60137864419?text=Halo%20Nditrade%20Academy,%20saya%20ingin%20bertanya%20tentang%20layanan%20anda" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Dari <span>Trader</span> untuk <span>Trader</span></h1>
+                    <p><strong>Nditrade Academy</strong> didirikan oleh <strong>Suhandi</strong> untuk membagikan ilmu trading praktis dari pengalaman nyata di pasar finansial. Belajar langsung dari praktisi yang memahami tantangan trader Indonesia.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20mendaftar%20kelas%20trading%20di%20Nditrade%20Academy" class="cta-button" target="_blank">
+                            Daftar Kelas Sekarang
+                        </a>
+                        <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20konsultasi%20gratis%20tentang%20trading" class="whatsapp-button" target="_blank" style="margin-left: 15px;">
+                            <i class="fab fa-whatsapp"></i> Konsultasi Gratis
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>Siswa Aktif</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>85%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5+</h3>
+                            <p>Tahun Pengalaman</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trading Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER SECTION -->
+    <section class="founder-section" id="founder">
+        <div class="container">
+            <div class="section-title">
+                <h2>Founder & CEO</h2>
+                <p>Mengenal lebih dekat pendiri Nditrade Academy</p>
+            </div>
+            
+            <div class="founder-content">
+                <div class="founder-image">
+                    <div class="founder-img-placeholder" style="width: 100%; height: 400px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; position: relative;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍💼</div>
+                            <h3 style="color: white;">Suhandi</h3>
+                            <p>Founder & CEO</p>
+                        </div>
+                    </div>
+                    <div class="founder-badge">
+                        <i class="fas fa-award"></i> Trader Praktisi
+                    </div>
+                </div>
+                
+                <div class="founder-info">
+                    <h3>Suhandi</h3>
+                    <div class="founder-title">Founder & Chief Executive Officer Nditrade Academy</div>
+                    
+                    <p>Memulai perjalanan trading sejak 2018, Suhandi telah mengalami langsung naik turunnya pasar finansial. Dari trader pemula yang mengalami margin call hingga menjadi trader konsisten dengan average monthly return 15-25%.</p>
+                    
+                    <div class="founder-quote">
+                        "Saya mendirikan Nditrade Academy karena melihat banyak trader pemula mengulangi kesalahan yang sama. Trading bukan tentang mencari cepat kaya, tapi tentang disiplin, manajemen risiko, dan konsistensi."
+                    </div>
+                    
+                    <p>Dengan latar belakang di bidang teknologi dan keuangan, Suhandi menggabungkan analytical thinking dengan practical approach dalam metodologi pengajarannya. Fokus utama adalah membangun mindset trading yang benar sebelum masuk ke teknikal analisis.</p>
+                    
+                    <div class="founder-achievements">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h4>5+ Tahun</h4>
+                                <p>Pengalaman Trading</p>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h4>500+ Siswa</h4>
+                                <p>Telah Diajar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h4>3 Broker</h4>
+                                <p>Official Partner</p>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h4>5 Negara</h4>
+                                <p>Jangkauan Siswa</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20bertanya%20langsung%20tentang%20pengalaman%20trading%20anda" class="cta-button" target="_blank" style="margin-top: 2rem;">
+                        <i class="fab fa-whatsapp"></i> Chat dengan Suhandi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Metode Pembelajaran</h2>
+                <p>Pendekatan unik yang dikembangkan oleh Suhandi berdasarkan pengalaman nyata</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Belajar dari Pengalaman Nyata, Bukan Sekadar Teori</h3>
+                    <p>Metode pembelajaran di Nditrade Academy dirancang personal oleh <strong>Suhandi</strong> berdasarkan pengalaman langsung menghadapi volatilitas pasar. Fokus pada practical skills yang langsung applicable.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4>Mindset First</h4>
+                                <p>Bangun psikologi trading yang kuat sebelum belajar analisis teknikal.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Risk Management</h4>
+                                <p>Utamakan proteksi modal sebelum mencari profit.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div>
+                                <h4>Journaling System</h4>
+                                <p>Sistem pencatatan trading yang dikembangkan Suhandi sendiri.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20lebih%20detail%20tentang%20metode%20pembelajaran%20di%20Nditrade%20Academy" class="whatsapp-button" target="_blank" style="margin-top: 1.5rem;">
+                        <i class="fab fa-whatsapp"></i> Tanya Detail Metode
+                    </a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trading Analysis" style="width: 100%; border-radius: var(--radius);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kelas Premium oleh Suhandi</h2>
+                <p>Pilih program pembelajaran yang sesuai dengan level dan kebutuhan trading Anda.</p>
+            </div>
+            
+            <div class="course-cards">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Foundation Trader</h3>
+                        <div class="course-price">Rp 499K</div>
+                        <p>Diajar langsung oleh Suhandi</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> 8 Modul Video Lengkap</li>
+                            <li><i class="fas fa-check"></i> 4 Live Session dengan Suhandi</li>
+                            <li><i class="fas fa-check"></i> Template Trading Plan</li>
+                            <li><i class="fas fa-check"></i> Akses Grup Diskusi</li>
+                            <li><i class="fas fa-check"></i> Sertifikat Penyelesaian</li>
+                        </ul>
+                        <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20mendaftar%20Kelas%20Foundation%20Trader%20(Rp%20499K)" class="cta-button" target="_blank" style="width: 100%; text-align: center;">
+                            Daftar via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-header" style="background: linear-gradient(135deg, var(--secondary), #e0b82a);">
+                        <h3>Profit Consistency</h3>
+                        <div class="course-price">Rp 1.299K</div>
+                        <p>Personal Mentorship</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> 12 Modul Advanced</li>
+                            <li><i class="fas fa-check"></i> Private Group dengan Suhandi</li>
+                            <li><i class="fas fa-check"></i> Risk Management Tools</li>
+                            <li><i class="fas fa-check"></i> Portfolio Review</li>
+                            <li><i class="fas fa-check"></i> Lifetime Access</li>
+                        </ul>
+                        <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20mendaftar%20Kelas%20Profit%20Consistency%20(Rp%201.299K)" class="cta-button" target="_blank" style="width: 100%; text-align: center; background: linear-gradient(135deg, var(--secondary), #e0b82a);">
+                            Paling Populer
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-header" style="background: linear-gradient(135deg, var(--accent), #238b7f);">
+                        <h3>Private Mentorship</h3>
+                        <div class="course-price">Rp 3.499K</div>
+                        <p>1-on-1 dengan Suhandi</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> 1-on-1 Session Mingguan</li>
+                            <li><i class="fas fa-check"></i> Custom Strategy Building</li>
+                            <li><i class="fas fa-check"></i> Real Trade Monitoring</li>
+                            <li><i class="fas fa-check"></i> Psychological Coaching</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20konsultasi%20dulu%20tentang%20Private%20Mentorship%20(Rp%203.499K)" class="cta-button" target="_blank" style="width: 100%; text-align: center; background: linear-gradient(135deg, var(--accent), #238b7f);">
+                            Konsultasi Gratis
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <p>Ingin mencoba sebelum membeli? <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20ikut%20kelas%20gratis%20dari%20Nditrade%20Academy" target="_blank" style="color: var(--primary); font-weight: 600;">Ikuti Kelas Gratis via WhatsApp</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Pendukung</h2>
+                <p>Selain edukasi, kami juga menyediakan layanan pendukung untuk aktivitas trading Anda.</p>
+            </div>
+            
+            <div class="service-cards">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Jasa Transfer Dana Trading</h3>
+                    <p>Layanan transfer dana cepat dan aman untuk akun trading lokal maupun internasional. Processing time 2-24 jam dengan rate kompetitif.</p>
+                    <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20jasa%20transfer%20dana%20trading" class="cta-button" target="_blank" style="margin-top: 1rem;">
+                        Info Transfer
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Jasa Growth Social Media</h3>
+                    <p>Perkuat personal branding sebagai trader dengan meningkatkan followers dan engagement di Instagram, Twitter, dan TikTok.</p>
+                    <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20jasa%20growth%20social%20media%20untuk%20trader" class="cta-button" target="_blank" style="margin-top: 1rem;">
+                        Lihat Paket
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Komunitas Eksklusif</h3>
+                    <p>Bergabung dengan komunitas trader aktif untuk sharing insight, analisis harian, dan dukungan psikologis trading.</p>
+                    <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20bergabung%20dengan%20komunitas%20eksklusif%20Nditrade%20Academy" class="cta-button" target="_blank" style="margin-top: 1rem;">
+                        Rp 99K/Bulan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kata Mereka tentang Suhandi</h2>
+                <p>Testimoni dari siswa yang telah belajar langsung dari Suhandi.</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-item">
+                    <div class="testimonial-text">
+                        "Metode pengajaran Suhandi sangat praktis dan mudah dipahami. Beliau tidak hanya mengajarkan teori, tapi juga sharing pengalaman nyata di pasar. Setelah ikut kelas Foundation Trader, saya akhirnya paham kenapa selama ini selalu loss."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <h4>Ahmad Rizki</h4>
+                            <p>Trader Forex, 2 Tahun Pengalaman</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <div class="hero-stats" style="justify-content: center;">
+                    <div class="stat-item">
+                        <h3>4.9/5</h3>
+                        <p>Rating Kepuasan</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>92%</h3>
+                        <p>Merekomendasikan</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>300+</h3>
+                        <p>Testimoni Positif</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20lihat%20lebih%20banyak%20testimoni%20dari%20siswa%20Nditrade%20Academy" class="whatsapp-button" target="_blank" style="margin-top: 2rem;">
+                    <i class="fab fa-whatsapp"></i> Minta Testimoni Lainnya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Siap Belajar Langsung dari Suhandi?</h2>
+            <p>Bergabunglah dengan ratusan trader yang telah menemukan konsistensi profit melalui metode pembelajaran praktis yang diajarkan langsung oleh Founder & CEO Nditrade Academy.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20mendaftar%20kelas%20di%20Nditrade%20Academy" class="cta-button light" target="_blank" style="margin: 0 10px;">
+                    Daftar Sekarang
+                </a>
+                <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20konsultasi%20gratis%20sebelum%20memutuskan%20untuk%20bergabung" class="whatsapp-button" target="_blank" style="margin: 0 10px;">
+                    <i class="fab fa-whatsapp"></i> Konsultasi Gratis
+                </a>
+            </div>
+            
+            <p class="mt-2" style="font-size: 0.9rem; opacity: 0.8;">Atau ikuti <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20ikut%20kelas%20gratis%20dari%20Nditrade%20Academy" target="_blank" style="color: var(--secondary); text-decoration: underline;">kelas gratis</a> oleh Suhandi terlebih dahulu</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nditrade Academy</h3>
+                    <p>Platform edukasi trading praktis yang didirikan oleh <strong>Suhandi</strong>. Fokus pada konsistensi profit melalui manajemen risiko dan psikologi trading yang tepat.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="https://wa.me/60137864419" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kelas oleh Suhandi</h3>
+                    <ul>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20Kelas%20Foundation%20Trader" target="_blank">Foundation Trader</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20Kelas%20Profit%20Consistency" target="_blank">Profit Consistency</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20Private%20Mentorship" target="_blank">Private Mentorship</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20Workshop%20Live%20Trading" target="_blank">Workshop Live Trading</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20bergabung%20Komunitas%20Eksklusif" target="_blank">Komunitas Eksklusif</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20Jasa%20Transfer%20Dana%20Trading" target="_blank">Jasa Transfer Dana</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20tanya%20tentang%20Jasa%20Growth%20Social%20Media%20Trader" target="_blank">Jasa Social Media</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20konsultasi%20trading%20gratis" target="_blank">Konsultasi Trading</a></li>
+                        <li><a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20minta%20portfolio%20review" target="_blank">Portfolio Review</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Suhandi</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> suhandi@nditradeacademy.com</li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/60137864419" target="_blank" style="color: #bbb;">+60 13-786 4419</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                        <li><i class="fas fa-clock"></i> Konsultasi: Senin-Jumat 09:00-17:00</li>
+                    </ul>
+                    
+                    <a href="https://wa.me/60137864419?text=Halo%20Suhandi,%20saya%20ingin%20berkomunikasi%20langsung%20dengan%20anda" class="whatsapp-button" target="_blank" style="margin-top: 1.5rem; width: 100%;">
+                        <i class="fab fa-whatsapp"></i> Chat Langsung dengan Suhandi
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nditrade Academy. Didirikan oleh Suhandi. All rights reserved. | <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20minta%20syarat%20dan%20ketentuan%20Nditrade%20Academy" target="_blank" style="color: #bbb;">Syarat & Ketentuan</a> | <a href="https://wa.me/60137864419?text=Halo,%20saya%20ingin%20minta%20kebijakan%20privasi%20Nditrade%20Academy" target="_blank" style="color: #bbb;">Kebijakan Privasi</a></p>
+                <p class="mt-1" style="font-size: 0.8rem; opacity: 0.7;">Trading mengandung risiko. Hasil sebelumnya tidak menjamin hasil di masa depan. Edukasi ini bertujuan untuk pembelajaran, bukan ajakan investasi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Testimonial data with Suhandi focus
+        let currentTestimonial = 0;
+        const testimonials = [
+            {
+                text: "Metode pengajaran Suhandi sangat praktis dan mudah dipahami. Beliau tidak hanya mengajarkan teori, tapi juga sharing pengalaman nyata di pasar. Setelah ikut kelas Foundation Trader, saya akhirnya paham kenapa selama ini selalu loss.",
+                name: "Ahmad Rizki",
+                role: "Trader Forex, 2 Tahun Pengalaman",
+                initials: "AR"
+            },
+            {
+                text: "Private mentorship dengan Suhandi benar-benar mengubah cara trading saya. Dari emotional trading jadi disciplined trading. ROI sudah kembali dalam 2 bulan pertama setelah mengikuti ajaran beliau.",
+                name: "Sari Dewi",
+                role: "Trader Crypto, 1 Tahun Pengalaman",
+                initials: "SD"
+            },
+            {
+                text: "Suhandi tidak hanya mengajarkan trading, tapi juga mindset yang benar. Pendekatannya yang personal membuat saya merasa didampingi, bukan sekedar diajar. Komunitas yang beliau bangun juga sangat supportive.",
+                name: "Budi Santoso",
+                role: "Trader Saham, 3 Tahun Pengalaman",
+                initials: "BS"
+            }
+        ];
+        
+        function updateTestimonial() {
+            const testimonialElement = document.querySelector('.testimonial-item');
+            if(testimonialElement) {
+                const testimonial = testimonials[currentTestimonial];
+                
+                testimonialElement.innerHTML = `
+                    <div class="testimonial-text">
+                        "${testimonial.text}"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">${testimonial.initials}</div>
+                        <div class="author-info">
+                            <h4>${testimonial.name}</h4>
+                            <p>${testimonial.role}</p>
+                        </div>
+                    </div>
+                `;
+                
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            }
+        }
+        
+        // Change testimonial every 5 seconds
+        setInterval(updateTestimonial, 5000);
+        
+        // Initial testimonial update
+        updateTestimonial();
+        
+        // Add interactive effect to founder badge
+        const founderBadge = document.querySelector('.founder-badge');
+        if(founderBadge) {
+            founderBadge.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            founderBadge.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+        
+        // Track button clicks for analytics
+        document.querySelectorAll('a[href*="wa.me"]').forEach(button => {
+            button.addEventListener('click', function() {
+                const buttonText = this.textContent.trim() || this.getAttribute('aria-label') || 'WhatsApp Button';
+                console.log(`WhatsApp button clicked: ${buttonText}`);
+                // Here you can add Google Analytics or other tracking code
+            });
+        });
+        
+        // Auto open WhatsApp for demo purposes (can be removed in production)
+        // Uncomment if you want to test WhatsApp integration
+        /*
+        setTimeout(() => {
+            if(!localStorage.getItem('whatsappShown')) {
+                localStorage.setItem('whatsappShown', 'true');
+                alert("DEMO: Semua tombol terhubung ke WhatsApp +60137864419\n\nDi website asli, semua tombol akan membuka chat WhatsApp langsung ke Suhandi.");
+            }
+        }, 2000);
+        */
+    </script>
+</body>
+</html>
